@@ -1,0 +1,41 @@
+#!/bin/sh
+# Thor de mentira: responde como la consola. Todas las órdenes falsas son enlaces a este archivo.
+T=$FALSA
+case "$(basename "$0")" in
+  getprop) sed -n "s/^$1=//p" "$T/props" ;;
+  settings)
+    f="$T/settings_$2_$3"
+    case "$1" in
+      get) if [ -f "$f" ]; then cat "$f"; else echo null; fi ;;
+      put) echo "$4" > "$f" ;;
+      delete) rm "${f:?}" ;;
+    esac ;;
+  pm)
+    case "$*" in
+      *-i*) printf 'package:app.prueba  installer=null\npackage:app.tienda  installer=com.android.vending\n' ;;
+      *list*) cat "$T/paquetes" ;;
+    esac ;;
+  appops) if [ "$2" = app.prueba ] && [ "$3" = MANAGE_EXTERNAL_STORAGE ]; then echo "$3: allow"; else echo "$3: default"; fi ;;
+  locksettings) echo true ;;
+  dumpsys)
+    case "$1" in
+      activity) cat "$T/actividad" ;;
+      package) echo "    versionName=1.0" ;;
+      battery) printf '  level: 80\n  health: 2\n  temperature: 250\n' ;;
+    esac ;;
+  cmd)
+    case "$1" in
+      package) echo "$(cat "$T/inicio")/.Main" ;;
+      role) echo "$4" > "$T/inicio" ;;
+    esac ;;
+  am) echo "$*" >> "$T/am" ;;
+  curl) while [ $# -gt 0 ]; do [ "$1" = -o ] && echo falso > "$2"; shift; done ;;
+  adb)
+    case "$*" in
+      devices) printf 'List of devices attached\nXIAOMI1\tdevice\n'; [ -f "$T/desconectada" ] || printf 'SERIE1\tdevice\n' ;;
+      '-s XIAOMI1 '*) echo '2512ABCDE' ;;
+      '-s SERIE1 shell getprop '*) getprop "$5" ;;
+      '-s SERIE1 shell sh -s') exec sh -s ;;
+      *) echo "adb falso: $*" >&2; exit 9 ;;
+    esac ;;
+esac

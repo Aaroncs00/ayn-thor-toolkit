@@ -1,0 +1,29 @@
+name: Pruebas
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Huellas al día
+        run: sha256sum --check --strict SHA256SUMS
+      - name: Shellcheck
+        run: |
+          for t in tareas/*.sh; do
+            cat lib/comun.sh "$t" | shellcheck -s dash -e SC2034 -
+          done
+          shellcheck tests/probar.sh tests/falso/orden herramientas/huellas.sh
+      - name: Tareas y puente
+        run: sh tests/probar.sh
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sintaxis en Windows PowerShell 5.1
+        shell: powershell
+        run: |
+          $e = $null
+          [void][Management.Automation.Language.Parser]::ParseFile("$PWD\thor.ps1", [ref]$null, [ref]$e)
+          if ($e) { $e; exit 1 }

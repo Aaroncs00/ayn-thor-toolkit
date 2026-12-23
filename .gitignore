@@ -1,0 +1,19 @@
+# Datos de tu consola: NUNCA al repo
+local/
+propios/*
+!propios/.gitkeep
+platform-tools/
+# Ni juegos, partidas, BIOS o claves
+*.apk
+*.sav
+*.nds
+*.3ds
+*.nsp
+*.xci
+*.rvz
+*.iso
+*.chd
+*.keys
+*.log
+*.zip
+.DS_Store
