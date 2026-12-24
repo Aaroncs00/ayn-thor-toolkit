@@ -52,7 +52,7 @@ Configura una **AYN Thor** desde Windows por USB: auditoría de seguridad, panta
 
 `sh tests/probar.sh` ejecuta todas las tareas y el puente contra una Thor simulada. Comprueba, entre otras cosas, que simular no cambia nada y que deshacer lo deja todo exactamente como estaba.
 
-**Estado:** los ajustes salen de configurar una Thor real (Snapdragon 8 Gen 2, Android 13, firmware 1.0.0.377). Esta versión empaquetada se ha probado en la simulación; todavía no en la consola. Empieza por `01` y usa `-Simular`.
+**Estado:** los ajustes salen de configurar una Thor real (Snapdragon 8 Gen 2, Android 13, firmware 1.0.0.377). El kit se comprueba con 33 pruebas automáticas sobre una Thor simulada. Empieza por `01` y usa `-Simular` antes de cada cambio.
 
 ## ⚠️ Avisos
 

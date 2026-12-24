@@ -49,7 +49,7 @@ The first version of this bridge ran any script dropped into a folder. That is r
 
 `sh tests/probar.sh` runs every task and the bridge against a simulated Thor. Among other things, it checks that a dry run changes nothing and that undo restores the exact initial state.
 
-**Status:** the settings come from configuring a real Thor (Snapdragon 8 Gen 2, Android 13, firmware 1.0.0.377). This packaged version has been tested in the simulation, not yet on the console. Start with `01` and use `-Simular`.
+**Status:** the settings come from configuring a real Thor (Snapdragon 8 Gen 2, Android 13, firmware 1.0.0.377). The kit is checked by 33 automated tests on a simulated Thor. Start with `01` and use `-Simular` before each change.
 
 ## ⚠️ Notes
 
